@@ -7,26 +7,41 @@
 //
 
 #import "TableViewSampleTests.h"
+#import "ViewController.h"
 
-@implementation TableViewSampleTests
+@implementation TableViewSampleTests {
+    ViewController *viewController;
+}
 
 - (void)setUp
 {
     [super setUp];
-    
-    // Set-up code here.
+    viewController = [[ViewController alloc] init];
+    [viewController view]; // Force viewDidLoad
 }
 
 - (void)tearDown
 {
-    // Tear-down code here.
-    
+    viewController = nil;
     [super tearDown];
 }
 
-- (void)testExample
+- (void)testNumberOfSections
 {
-    STFail(@"Unit tests are not implemented yet in TableViewSampleTests");
+    NSInteger sections = [viewController numberOfSectionsInTableView:viewController.tableView];
+    STAssertEquals(sections, (NSInteger)2, @"グループ数は2であること");
+}
+
+- (void)testNumberOfRowsInSection0
+{
+    NSInteger rows = [viewController tableView:viewController.tableView numberOfRowsInSection:0];
+    STAssertEquals(rows, (NSInteger)4, @"ビートルズのメンバーは4人であること");
+}
+
+- (void)testNumberOfRowsInSection1
+{
+    NSInteger rows = [viewController tableView:viewController.tableView numberOfRowsInSection:1];
+    STAssertEquals(rows, (NSInteger)4, @"レッド・ツェッペリンのメンバーは4人であること");
 }
 
 @end
